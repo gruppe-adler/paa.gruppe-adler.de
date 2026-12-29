@@ -1,7 +1,7 @@
 import {
     download,
+    getConvertedFileName,
     getFileExtension,
-    getFileNameWithoutExtension,
     type GradPaaFile,
     isSupportedFile,
     readFile
@@ -30,10 +30,16 @@ export default class ConversionFile extends EventTarget {
     private _error: Error | null = null;
     private imageData: ImageData | null = null;
 
-    constructor(file: GradPaaFile, id: string) {
+    /**
+     * Name of converted file
+     */
+    public readonly newName: string;
+
+    constructor(file: GradPaaFile, id: string, newName = getConvertedFileName(file.name)) {
         super();
         this.inputFile = file;
         this.id = id;
+        this.newName = newName;
         this.preChecks().catch(err => {
             this.error = err;
             // eslint-disable-next-line no-console
@@ -97,15 +103,6 @@ export default class ConversionFile extends EventTarget {
 
     private get newExtension(): string {
         return this.extension === 'paa' ? 'png' : 'paa';
-    }
-
-    /**
-     * Name of converted file
-     */
-    public get newName(): string {
-        const nameWithoutExtension = getFileNameWithoutExtension(this.inputFile.name);
-
-        return `${nameWithoutExtension}.${this.newExtension}`;
     }
 
     /**

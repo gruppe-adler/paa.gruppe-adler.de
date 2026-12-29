@@ -14,7 +14,7 @@ async function addSameNameTwice(page: Page): Promise<void> {
             .setInputFiles({ name: 'image.png', mimeType: 'image/png', buffer: await readFile(fixture(content)) });
     }
 
-    await expect(page.getByTestId('dialog')).toContainText('"image.png" already exists');
+    await expect(page.getByTestId('dialog')).toContainText('"image.paa" already exists');
 }
 
 test('renames a file whose name is already taken', async ({ page }) => {
@@ -65,6 +65,34 @@ test('skips the new file', async ({ page }) => {
     await expect(page.getByTestId('file-item')).toHaveCount(1);
     const paa = await download(page.getByTestId('file-item-main-action-done'));
     expect(paa.data.readUInt16LE(0)).toBe(PAA_DXT1);
+});
+
+test('asks when files in different formats result in the same name', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('file-input').setInputFiles(fixture('small.png'));
+    await page.getByTestId('file-input').setInputFiles(fixture('small.jpg'));
+
+    await expect(page.getByTestId('dialog')).toContainText('"small.paa" already exists');
+    await page.getByTestId('dialog-action-rename').click();
+
+    await expect(page.getByTestId('file-item-name')).toHaveText(['small.paa', 'small_2.paa']);
+    // Only the converted file is renamed
+    await expect(page.getByTestId('file-item').last()).toContainText('from small.jpg');
+    await expect(page.getByTestId('file-item-main-action-done')).toHaveCount(2);
+});
+
+test('asks when files that are added together result in the same name', async ({ page }) => {
+    await page.goto('/');
+    await page
+        .getByTestId('file-input')
+        .setInputFiles([fixture('small.png'), fixture('small.jpg'), fixture('small.gif')]);
+
+    await expect(page.getByTestId('dialog')).toContainText('"small.paa" already exists');
+    await page.getByTestId('apply-to-all').check();
+    await page.getByTestId('dialog-action-rename').click();
+
+    await expect(page.getByTestId('file-item-name')).toHaveText(['small.paa', 'small_2.paa', 'small_3.paa']);
+    await expect(page.getByTestId('dialog')).toHaveCount(0);
 });
 
 test('applies the choice to all duplicates on request', async ({ page }) => {

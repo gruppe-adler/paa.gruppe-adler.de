@@ -39,6 +39,17 @@ export function getFileNameWithoutExtension(name: string): string {
 }
 
 /**
+ * Get the name a file has after it is converted
+ * @param {string} name File name
+ * @returns {string} name of the converted file
+ */
+export function getConvertedFileName(name: string): string {
+    const newExtension = getFileExtension(name) === 'paa' ? 'png' : 'paa';
+
+    return `${getFileNameWithoutExtension(name)}.${newExtension}`;
+}
+
+/**
  * Download given file
  * @param {File} file File to download
  */

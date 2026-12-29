@@ -1,5 +1,5 @@
 import { Choice } from '@/ui/Choice';
-import { getFileExtension, getFileNameWithoutExtension, type GradPaaFile } from '@/utils/file';
+import { getConvertedFileName, getFileExtension, getFileNameWithoutExtension, type GradPaaFile } from '@/utils/file';
 import ConversionEvent from './Event';
 import ConversionFile from './File';
 
@@ -62,18 +62,29 @@ export default class ConversionService extends EventTarget {
     public async convertFiles(...newFiles: File[]): Promise<void> {
         if (newFiles.length === 0) return;
 
-        // takenNames is a map containing file-names as keys and the file-id as value
-        const takenNames = new Map(Array.from(this.files).map(([k, v]) => [v.name, k]));
-        let remainingFilesWithTakenNames = newFiles.filter(({ name }) => takenNames.has(name)).length;
+        // takenNames is a map containing the names of the converted files as keys and the file-id as value
+        const takenNames = new Map(Array.from(this.files).map(([k, v]) => [v.newName, k]));
+
+        // new files can also collide with each other
+        const seenNames = new Set(takenNames.keys());
+        let remainingFilesWithTakenNames = 0;
+        for (const { name } of newFiles) {
+            const convertedName = getConvertedFileName(name);
+            if (seenNames.has(convertedName)) remainingFilesWithTakenNames++;
+            seenNames.add(convertedName);
+        }
+
         let resultForAll: null | boolean | undefined;
 
         for (const f of newFiles) {
             const file: GradPaaFile = { blob: f, name: f.name };
 
-            if (takenNames.has(file.name)) {
+            let convertedName = getConvertedFileName(file.name);
+
+            if (takenNames.has(convertedName)) {
                 remainingFilesWithTakenNames--;
-                const extension = getFileExtension(file.name);
-                const baseName = getFileNameWithoutExtension(file.name);
+                const extension = getFileExtension(convertedName);
+                const baseName = getFileNameWithoutExtension(convertedName);
 
                 // generate name to rename to
                 let num = 2;
@@ -106,7 +117,7 @@ export default class ConversionService extends EventTarget {
                     }
 
                     result = await Choice.new(
-                        `"${file.name}" already exists`,
+                        `"${convertedName}" already exists`,
                         el,
                         { text: 'Replace', color: 'var(--color-error)', primary: true },
                         { text: 'Rename' },
@@ -127,20 +138,21 @@ export default class ConversionService extends EventTarget {
                         {
                             // we checked this a few lines above
                             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                            const existingId = takenNames.get(file.name)!;
+                            const existingId = takenNames.get(convertedName)!;
                             this.cancelID(existingId);
                         }
                         break;
                     case false:
                         // Rename
-                        file.name = newName;
+                        convertedName = newName;
                         break;
                 }
             }
 
             const id = this.generateID();
-            const conversionFile = new ConversionFile(file, id);
+            const conversionFile = new ConversionFile(file, id, convertedName);
             this.files.set(id, conversionFile);
+            takenNames.set(conversionFile.newName, id);
             this.dispatchEvent(new ConversionEvent('added', conversionFile));
             conversionFile.addEventListener(
                 'preChecksDone',
