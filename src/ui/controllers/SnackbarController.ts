@@ -1,20 +1,20 @@
 export interface SnackbarOptions {
-    timeout?: number
-    actions?: string | [string, string]
-    color?: string
+    timeout?: number;
+    actions?: string | [string, string];
+    color?: string;
 }
 
 export default class SnackbarController {
     private readonly wrapper: HTMLDivElement;
 
-    constructor () {
+    constructor() {
         this.wrapper = document.createElement('div');
         this.wrapper.className = 'grad-paa-snackbar-container';
 
         document.body.appendChild(this.wrapper);
     }
 
-    public async showSnackbar (message: string, options: SnackbarOptions = {}): Promise<string> {
+    public async showSnackbar(message: string, options: SnackbarOptions = {}): Promise<string> {
         const el = document.createElement('div');
         el.className = 'grad-paa-snackbar grad-paa-snackbar--enter-leave';
         const timeout = options.timeout ?? (options.actions === undefined ? 5000 : 0);
@@ -35,7 +35,9 @@ export default class SnackbarController {
         return await new Promise<string>(resolve => {
             const close = (val: string): void => {
                 el.classList.add('grad-paa-snackbar--enter-leave');
-                window.setTimeout(() => { el.remove(); }, 1000);
+                window.setTimeout(() => {
+                    el.remove();
+                }, 1000);
                 resolve(val);
             };
 
@@ -44,14 +46,15 @@ export default class SnackbarController {
                 btn.innerText = action.toUpperCase();
                 el.appendChild(btn);
 
-                btn.addEventListener('click', () => { close(action); });
+                btn.addEventListener('click', () => {
+                    close(action);
+                });
             }
 
             if (timeout > 0) {
-                window.setTimeout(
-                    () => { close('dismiss'); },
-                    timeout
-                );
+                window.setTimeout(() => {
+                    close('dismiss');
+                }, timeout);
             }
         });
     }

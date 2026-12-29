@@ -14,14 +14,14 @@
         padding: 0.25rem 1rem;
         margin: 0 0 1.5rem 0;
         background-color: var(--color-container);
-        border-radius: .5rem;
+        border-radius: 0.5rem;
         width: 37rem;
         max-width: 100%;
         line-height: 1.5em;
         letter-spacing: 0.03em;
 
         > p {
-            margin: .5em 0;
+            margin: 0.5em 0;
         }
     }
 
@@ -39,18 +39,18 @@
     grid-column-gap: 2rem;
     margin-top: 1.5rem;
     padding-bottom: 1rem;
-    grid-template: 
-        "heading heading" auto
-        "gimp photoshop" auto / .5fr .5fr;
-    
+    grid-template:
+        'heading heading' auto
+        'gimp photoshop' auto / 0.5fr 0.5fr;
+
     > span {
         grid-area: heading;
         opacity: 0.5;
     }
-    
+
     > a {
         display: flex;
-        grid-row-gap: .5rem;
+        grid-row-gap: 0.5rem;
         flex-direction: column;
         align-items: center;
         opacity: 0.5;
@@ -68,5 +68,5 @@
                 filter: unset;
             }
         }
-    }    
+    }
 }

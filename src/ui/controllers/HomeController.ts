@@ -10,7 +10,7 @@ export default class HomeController extends EventTarget {
         resizeHandler: null as null | (() => unknown)
     };
 
-    constructor (homeElem: HTMLElement) {
+    constructor(homeElem: HTMLElement) {
         super();
         this.element = homeElem;
 
@@ -18,18 +18,20 @@ export default class HomeController extends EventTarget {
         const button: HTMLButtonElement | null = this.element.querySelector('[data-grad-paa-convert]');
         if (button === null) {
             // eslint-disable-next-line no-console
-            console.error('Couldn\'t find convert button');
+            console.error("Couldn't find convert button");
             return;
         }
         button.classList.remove('grad-paa-btn--loader');
         button.removeAttribute('data-grad-paa-convert');
-        button.addEventListener('click', () => { this.dispatchEvent(new Event('convert-files')); });
+        button.addEventListener('click', () => {
+            this.dispatchEvent(new Event('convert-files'));
+        });
 
         // find lottie element
         const lottieElem: HTMLDivElement | null = this.element.querySelector('[data-grad-paa-lottie]');
         if (lottieElem === null) {
             // eslint-disable-next-line no-console
-            console.error('Couldn\'t find lottie element');
+            console.error("Couldn't find lottie element");
             return;
         } else {
             lottieElem.removeAttribute('data-grad-paa-lottie');
@@ -41,7 +43,7 @@ export default class HomeController extends EventTarget {
         this.setupInstallButton();
     }
 
-    private setupLottie (): void {
+    private setupLottie(): void {
         if (this.lottie.elem === null) return;
 
         // remove placeholder image
@@ -56,11 +58,14 @@ export default class HomeController extends EventTarget {
         });
         this.lottie.animation.play();
 
-        this.lottie.resizeHandler = () => window.requestAnimationFrame(() => { this.lottie.animation?.resize(); });
+        this.lottie.resizeHandler = () =>
+            window.requestAnimationFrame(() => {
+                this.lottie.animation?.resize();
+            });
         window.addEventListener('resize', this.lottie.resizeHandler);
     }
 
-    private removeLottie (): void {
+    private removeLottie(): void {
         this.lottie.animation?.destroy();
         if (this.lottie.resizeHandler !== null) window.removeEventListener('resize', this.lottie.resizeHandler);
 
@@ -68,7 +73,7 @@ export default class HomeController extends EventTarget {
         this.lottie.resizeHandler = null;
     }
 
-    private setupInstallButton (): void {
+    private setupInstallButton(): void {
         window.addEventListener('beforeinstallprompt', e => {
             // Prevent the mini-infobar from appearing on mobile
             e.preventDefault();
@@ -93,7 +98,7 @@ export default class HomeController extends EventTarget {
         });
     }
 
-    public toggle (shown: boolean): void {
+    public toggle(shown: boolean): void {
         if (shown) {
             this.element.style.display = '';
 

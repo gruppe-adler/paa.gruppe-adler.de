@@ -11,7 +11,7 @@
 
     &::before {
         background-color: var(--color-background);
-        content: "";
+        content: '';
         display: block;
         position: fixed;
         top: 0;
@@ -19,8 +19,8 @@
         right: 0;
         bottom: 0;
         opacity: 0;
-        transition: opacity .1s ease;
-        
+        transition: opacity 0.1s ease;
+
         @media (prefers-reduced-motion) {
             transition: none;
         }
@@ -40,10 +40,12 @@
         align-items: center;
         letter-spacing: 0.1em;
         font-size: 2em;
-        font-family: "Oswald", sans-serif;
+        font-family: 'Oswald', sans-serif;
         font-weight: bold;
         transform: scale(0.95);
-        transition: transform .1s ease, opacity .1s ease;
+        transition:
+            transform 0.1s ease,
+            opacity 0.1s ease;
         opacity: 0;
 
         @media (prefers-reduced-motion) {

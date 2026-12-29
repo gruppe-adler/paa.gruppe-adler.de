@@ -9,7 +9,7 @@ const AFF_PROMISE = init(webAssemblyURL);
  * @param {ImageData} data image data
  * @returns {Promise<Blob>} the paa as a blob
  */
-async function convertImageToPaa (data: ImageData): Promise<Blob> {
+async function convertImageToPaa(data: ImageData): Promise<Blob> {
     const aff = await AFF_PROMISE;
 
     const uint8array = aff.encode(data);
@@ -20,7 +20,7 @@ async function convertImageToPaa (data: ImageData): Promise<Blob> {
 addEventListener('message', async (event: MessageEvent) => {
     const imageDate = event.data as ImageData;
 
-    let msg: { type: 'data' | 'error', data: unknown };
+    let msg: { type: 'data' | 'error'; data: unknown };
     try {
         const blob = await convertImageToPaa(imageDate);
         msg = { type: 'data', data: blob };

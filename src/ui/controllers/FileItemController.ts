@@ -15,21 +15,23 @@ export default class FileItemController {
      */
     private mainActionCallback: null | ((this: FileItemController, ev: MouseEvent) => void) = null;
 
-    constructor (file: ConversionFile, list: HTMLUListElement) {
+    constructor(file: ConversionFile, list: HTMLUListElement) {
         this.file = file;
 
         this.element = document.createElement('li');
         list.appendChild(this.element);
         this.initialRender();
 
-        this.file.addEventListener('update', () => { this.render(); });
+        this.file.addEventListener('update', () => {
+            this.render();
+        });
     }
 
     /**
      * Called only by constructor and handles everything required for initial render, besides actually creating the element.
      * This includes adding the correct css classes, setting up all required click-handlers and adding all "static" innerHTML.
      */
-    private initialRender (): void {
+    private initialRender(): void {
         this.element.classList.add('grad-paa-file-item');
 
         this.element.innerHTML = `
@@ -45,7 +47,9 @@ export default class FileItemController {
             </div>
         `;
 
-        this.element.querySelector('.grad-paa-file-item__more > i')?.addEventListener('click', () => { this.toggleMoreMenu(true); });
+        this.element.querySelector('.grad-paa-file-item__more > i')?.addEventListener('click', () => {
+            this.toggleMoreMenu(true);
+        });
         this.element.querySelector('.grad-paa-file-item__main-action')?.addEventListener('click', (e: MouseEvent) => {
             if (this.mainActionCallback === null) return;
             this.mainActionCallback(e);
@@ -58,9 +62,9 @@ export default class FileItemController {
      * Show / hide the more menu, which is the menu hidden behind the three dots
      * @param shown Whether to show or hide the menu
      */
-    private toggleMoreMenu (shown: boolean): void {
+    private toggleMoreMenu(shown: boolean): void {
         const ul = this.element.querySelector<HTMLElement>('.grad-paa-file-item__more > ul');
-        if (ul === null) throw new Error('Couldn\'t find list element');
+        if (ul === null) throw new Error("Couldn't find list element");
 
         if (shown) {
             // show more menu (default transform is "scale(0)")
@@ -85,13 +89,10 @@ export default class FileItemController {
                 };
 
                 // add handler only after timeout, to make sure the click event won't trigger the event directly
-                window.setTimeout(
-                    () => {
-                        if (this.moreMenuHandler === null) return;
-                        window.addEventListener('click', this.moreMenuHandler, { once: true, capture: true });
-                    },
-                    50
-                );
+                window.setTimeout(() => {
+                    if (this.moreMenuHandler === null) return;
+                    window.addEventListener('click', this.moreMenuHandler, { once: true, capture: true });
+                }, 50);
             }
         } else {
             // hide more menu (default transform is "scale(0)")
@@ -106,8 +107,10 @@ export default class FileItemController {
      * Called by initial render and whenever the file updates.
      * Render everything depending on the file's status.
      */
-    private render (): void {
-        this.element.querySelectorAll('.grad-paa-file-item__message').forEach(x => { x.remove(); });
+    private render(): void {
+        this.element.querySelectorAll('.grad-paa-file-item__message').forEach(x => {
+            x.remove();
+        });
 
         const moreActions: HTMLLIElement[] = [];
 
@@ -120,7 +123,9 @@ export default class FileItemController {
                     msg.className = 'grad-paa-file-item__message';
                     msg.style.color = 'var(--color-warning)';
                     msg.innerHTML = `<span>${this.file.warning?.displayText}</span><i class="material-icons-round" style="font-size: 0.95em; vertical-align: middle; cursor: pointer; opacity: 0.5; margin-left: .2em;">help</i>`;
-                    msg.querySelector('i')?.addEventListener('click', () => { this.showWarning(); });
+                    msg.querySelector('i')?.addEventListener('click', () => {
+                        this.showWarning();
+                    });
                     this.element.appendChild(msg);
 
                     moreActions.push(
@@ -136,8 +141,11 @@ export default class FileItemController {
                     const msg = document.createElement('div');
                     msg.className = 'grad-paa-file-item__message';
                     msg.style.color = 'var(--color-error)';
-                    msg.innerHTML = 'An error occurred. Click <span style="text-decoration: underline; cursor: pointer;" data-grad-paa>here</span> to see the details.';
-                    msg.querySelector('span')?.addEventListener('click', () => { this.showError(); });
+                    msg.innerHTML =
+                        'An error occurred. Click <span style="text-decoration: underline; cursor: pointer;" data-grad-paa>here</span> to see the details.';
+                    msg.querySelector('span')?.addEventListener('click', () => {
+                        this.showError();
+                    });
                     this.element.appendChild(msg);
 
                     moreActions.push(
@@ -160,9 +168,7 @@ export default class FileItemController {
                     loader.className = 'grad-paa-loader';
                     this.setMainAction(loader, 'Converting File');
 
-                    moreActions.push(
-                        this.createAction('Cancel', 'clear', this.cancel)
-                    );
+                    moreActions.push(this.createAction('Cancel', 'clear', this.cancel));
                 }
                 break;
             case 'queued':
@@ -176,9 +182,7 @@ export default class FileItemController {
             case 'setup':
                 this.setMainActionIcon('rule', 'text', 'Checking Prerequisites');
 
-                moreActions.push(
-                    this.createAction('Cancel', 'clear', this.cancel)
-                );
+                moreActions.push(this.createAction('Cancel', 'clear', this.cancel));
                 break;
         }
 
@@ -197,7 +201,7 @@ export default class FileItemController {
      * @param tooltip Main action tooltip
      * @param callback Callback, which is executed on click
      */
-    private setMainActionIcon (icon: string, color: string, tooltip = '', callback?: () => void): void {
+    private setMainActionIcon(icon: string, color: string, tooltip = '', callback?: () => void): void {
         const i = document.createElement('i');
         i.innerHTML = icon;
         i.className = 'material-icons-round';
@@ -213,7 +217,7 @@ export default class FileItemController {
      * @param tooltip Main action tooltip
      * @param callback Callback, which is executed on click
      */
-    private setMainAction (el: HTMLElement, tooltip?: string, callback?: () => void): void {
+    private setMainAction(el: HTMLElement, tooltip?: string, callback?: () => void): void {
         const container = this.element.querySelector<HTMLElement>('.grad-paa-file-item__main-action');
         if (!container) return;
 
@@ -244,7 +248,11 @@ export default class FileItemController {
      * @param callback Callback, which will be called upon click
      * @returns Created HTML element
      */
-    private createAction (displayName: string, icon: string, callback: (this: FileItemController, ev: MouseEvent) => void): HTMLLIElement {
+    private createAction(
+        displayName: string,
+        icon: string,
+        callback: (this: FileItemController, ev: MouseEvent) => void
+    ): HTMLLIElement {
         const li = document.createElement('li');
 
         li.innerHTML = `
@@ -263,28 +271,28 @@ export default class FileItemController {
     /**
      * Download the file
      */
-    private download (): void {
+    private download(): void {
         this.file.download();
     }
 
     /**
      * Prioritize the file
      */
-    private prioritize (): void {
+    private prioritize(): void {
         ConversionService.getInstance().prioritizeID(this.file.id);
     }
 
     /**
      * Cancel the file
      */
-    private cancel (): void {
+    private cancel(): void {
         ConversionService.getInstance().cancelID(this.file.id);
     }
 
     /**
      * Show error to user
      */
-    private showError (): void {
+    private showError(): void {
         if (this.file.error === null) return;
 
         const content = document.createElement('div');
@@ -295,18 +303,17 @@ export default class FileItemController {
             <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" type="button">Report Error</button>
         `;
 
-        content.querySelector('button')?.addEventListener('click', () => { this.openFeedback(); });
+        content.querySelector('button')?.addEventListener('click', () => {
+            this.openFeedback();
+        });
 
-        this.openDialog = new Alert(
-            'An Error occurred',
-            content
-        );
+        this.openDialog = new Alert('An Error occurred', content);
     }
 
     /**
      * Show warning to user
      */
-    private showWarning (): void {
+    private showWarning(): void {
         if (this.file.warning === null) return;
 
         const content = document.createElement('div');
@@ -315,7 +322,9 @@ export default class FileItemController {
 
         content.querySelectorAll('[data-grad-paa-open-feedback]').forEach(el => {
             el.removeAttribute('data-grad-paa-open-feedback');
-            el.addEventListener('click', () => { this.openFeedback(); });
+            el.addEventListener('click', () => {
+                this.openFeedback();
+            });
         });
 
         this.openDialog = new Alert(this.file.warning.displayText, content);
@@ -324,7 +333,7 @@ export default class FileItemController {
     /**
      * Close open dialog (if there is one) and open feedback dialog
      */
-    private openFeedback (): void {
+    private openFeedback(): void {
         this.openDialog?.close();
         document.location.hash = 'feedback';
     }
@@ -332,7 +341,7 @@ export default class FileItemController {
     /**
      * Remove file item with a fancy animation
      */
-    public remove (): void {
+    public remove(): void {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             this.element.remove();
             return;

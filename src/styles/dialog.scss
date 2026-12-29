@@ -17,7 +17,7 @@
         left: 0;
         right: 0;
         background-color: rgba(black, 0.5);
-        transition: opacity .2s ease;
+        transition: opacity 0.2s ease;
         opacity: 0;
 
         @media (prefers-reduced-motion) {
@@ -33,8 +33,10 @@
         padding: 1.5rem;
         border-radius: 1rem;
         background-color: var(--color-background);
-        transition: transform .2s ease, opacity .2s ease;
-        
+        transition:
+            transform 0.2s ease,
+            opacity 0.2s ease;
+
         @media (prefers-reduced-motion) {
             transition: none;
         }
@@ -71,7 +73,7 @@
 
         a {
             color: var(--color-primary);
-            
+
             &:hover {
                 color: var(--color-primary);
                 text-decoration: underline;
@@ -84,7 +86,7 @@
         display: grid;
         grid-auto-flow: column;
         justify-self: flex-end;
-        grid-column-gap: .5rem;
+        grid-column-gap: 0.5rem;
     }
 
     &__close {
@@ -92,10 +94,10 @@
         color: var(--color-text);
         background-color: transparent;
         cursor: pointer;
-        opacity: .4;
+        opacity: 0.4;
         display: flex;
         align-self: flex-start;
-        
+
         > i {
             margin-right: 0;
             font-size: 1.75rem;

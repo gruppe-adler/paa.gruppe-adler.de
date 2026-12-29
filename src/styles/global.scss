@@ -8,7 +8,8 @@
 @use './feedback.scss';
 @use './fonts.scss';
 
-body, html {
+body,
+html {
     width: 100vw;
     height: 100vh;
     margin: 0;
@@ -20,7 +21,12 @@ body, html {
     overflow: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: 'Oswald', sans-serif;
 }
 
@@ -32,9 +38,9 @@ h1, h2, h3, h4, h5, h6 {
 
 body {
     display: grid;
-    grid-template: 
-        "main" 1fr
-        "footer" auto / 1fr;
+    grid-template:
+        'main' 1fr
+        'footer' auto / 1fr;
 }
 
 a {
@@ -52,11 +58,11 @@ button {
     font-family: 'Source Sans Pro', sans-serif;
     display: flex;
     align-items: center;
-    padding: .5rem 1rem;
+    padding: 0.5rem 1rem;
     color: var(--button-color, var(--color-primary));
     background-color: var(--color-container);
     border: none;
-    border-radius: .5rem;
+    border-radius: 0.5rem;
     cursor: pointer;
     font-size: 1rem;
     font-weight: 600;
@@ -68,7 +74,7 @@ button {
     position: relative;
 
     > i {
-        margin-right: .25rem;
+        margin-right: 0.25rem;
     }
 
     &:hover {
@@ -82,7 +88,7 @@ button {
 
         &:hover::after {
             content: '';
-            background-color: #FFF;
+            background-color: #fff;
             position: absolute;
             opacity: 0.1;
             top: 0;
@@ -111,10 +117,10 @@ button {
             left: calc(50% - 1em);
             box-sizing: border-box;
             border-radius: 50%;
-            border-top: .2em solid rgba(255, 255, 255, 0.1);
-            border-right: .2em solid rgba(255, 255, 255, 0.1);
-            border-bottom: .2em solid rgba(255, 255, 255, 0.1);
-            border-left: .2em solid var(--color-primary);
+            border-top: 0.2em solid rgba(255, 255, 255, 0.1);
+            border-right: 0.2em solid rgba(255, 255, 255, 0.1);
+            border-bottom: 0.2em solid rgba(255, 255, 255, 0.1);
+            border-left: 0.2em solid var(--color-primary);
             -webkit-animation: grad-paa-loader 1.1s infinite linear;
             animation: grad-paa-loader 1.1s infinite linear;
         }
@@ -122,12 +128,12 @@ button {
 
     &:not(.grad-paa-btn--not-responsive) {
         @media (max-width: 500px) {
-            padding: .5rem;
-    
+            padding: 0.5rem;
+
             > i {
                 margin-right: initial;
             }
-    
+
             > span {
                 display: none;
             }
@@ -135,13 +141,13 @@ button {
     }
 }
 
-input[type="checkbox"] {
+input[type='checkbox'] {
     appearance: none;
     -webkit-appearance: none;
     font-size: 1.75rem;
     width: 1em;
     height: 1em;
-    margin: .25em;
+    margin: 0.25em;
     color: var(--color-text);
     cursor: pointer;
     position: relative;
@@ -149,19 +155,19 @@ input[type="checkbox"] {
     // hover indicator (circle around checkbox)
     &::before {
         position: absolute;
-        top: -.25em;
-        left: -.25em;
+        top: -0.25em;
+        left: -0.25em;
         font-size: inherit;
         width: 1.5em;
         height: 1.5em;
         border-radius: 50%;
-        content: "";
+        content: '';
         background-color: currentColor;
         opacity: 0.1;
         z-index: -1;
         transform: scale(0);
         transition: transform 0.1s ease;
-    
+
         @media (prefers-reduced-motion) {
             transition: none;
         }
@@ -169,7 +175,7 @@ input[type="checkbox"] {
     &:hover::before {
         transform: scale(1);
     }
-    
+
     // actual icon
     &::after {
         content: 'check_box_outline_blank';
@@ -189,7 +195,7 @@ input[type="checkbox"] {
         -webkit-font-smoothing: antialiased;
         color: inherit;
     }
-    
+
     &:checked {
         color: var(--color-primary);
 
@@ -211,8 +217,8 @@ input[type="checkbox"] {
         color: white;
         white-space: nowrap;
         background-color: rgba(black, 0.8);
-        padding: .5rem;
-        border-radius: .25rem;
+        padding: 0.5rem;
+        border-radius: 0.25rem;
         position: absolute;
         font-size: 1rem;
         font-weight: bold;
@@ -220,19 +226,19 @@ input[type="checkbox"] {
         margin-left: auto;
         margin-right: auto;
         letter-spacing: 0.08em;
-        transform: translateY( calc(-100% - .25rem) ) scale(0);
-        transition: transform .1s ease;
+        transform: translateY(calc(-100% - 0.25rem)) scale(0);
+        transition: transform 0.1s ease;
         transform-origin: bottom center;
         z-index: 2;
         font-family: 'Source Sans Pro', sans-serif;
-        
+
         @media (prefers-reduced-motion) {
             transition: none;
         }
     }
 
     &:hover:before {
-        transform: translateY( calc(-100% - .25rem) ) scale(1);
+        transform: translateY(calc(-100% - 0.25rem)) scale(1);
     }
 }
 

@@ -1,4 +1,11 @@
-import { download, getFileExtension, getFileNameWithoutExtension, type GradPaaFile, isSupportedFile, readFile } from '@/utils/file';
+import {
+    download,
+    getFileExtension,
+    getFileNameWithoutExtension,
+    type GradPaaFile,
+    isSupportedFile,
+    readFile
+} from '@/utils/file';
 import { blobToImg, imageDataFromBlob, imageDataFromDrawable, imageDataToBlob } from '@/utils/image';
 import { promisifyWorker } from '@/utils/worker';
 import { supportedNames } from '@/utils/mime';
@@ -7,8 +14,8 @@ import FromPAAWorker from '@/worker/fromPAA.worker?worker';
 import ToPAAWorker from '@/worker/toPAA.worker?worker';
 
 interface ConversionFileWarning {
-    displayText: string
-    description: string
+    displayText: string;
+    description: string;
 }
 
 type ConversionFileState = 'done' | 'warning' | 'error' | 'loading' | 'queued' | 'setup';
@@ -23,7 +30,7 @@ export default class ConversionFile extends EventTarget {
     private _error: Error | null = null;
     private imageData: ImageData | null = null;
 
-    constructor (file: GradPaaFile, id: string) {
+    constructor(file: GradPaaFile, id: string) {
         super();
         this.inputFile = file;
         this.id = id;
@@ -34,7 +41,7 @@ export default class ConversionFile extends EventTarget {
         });
     }
 
-    public get state (): ConversionFileState {
+    public get state(): ConversionFileState {
         if (this.warning !== null) return 'warning';
         if (this.error !== null) return 'error';
         if (this.result !== null) return 'done';
@@ -45,28 +52,37 @@ export default class ConversionFile extends EventTarget {
         return 'queued';
     }
 
-    public get worker (): Worker | null { return this._worker; }
-    public set worker (val: Worker | null) {
-        if (!this._preChecksDone) throw new Error('Cannot set worker for ConversionFile, because pre-checks aren\'t done yet.');
+    public get worker(): Worker | null {
+        return this._worker;
+    }
+    public set worker(val: Worker | null) {
+        if (!this._preChecksDone)
+            throw new Error("Cannot set worker for ConversionFile, because pre-checks aren't done yet.");
 
         this._worker = val;
         this.dispatchEvent(new Event('update'));
     }
 
-    public get warning (): null | ConversionFileWarning { return this._warning; }
-    public set warning (val: null | ConversionFileWarning) {
+    public get warning(): null | ConversionFileWarning {
+        return this._warning;
+    }
+    public set warning(val: null | ConversionFileWarning) {
         this._warning = val;
         this.dispatchEvent(new Event('update'));
     }
 
-    public get error (): null | Error { return this._error; }
-    public set error (val: null | Error) {
+    public get error(): null | Error {
+        return this._error;
+    }
+    public set error(val: null | Error) {
         this._error = val;
         this.dispatchEvent(new Event('update'));
     }
 
-    public get preChecksDone (): boolean { return this._preChecksDone; }
-    public set preChecksDone (val: boolean) {
+    public get preChecksDone(): boolean {
+        return this._preChecksDone;
+    }
+    public set preChecksDone(val: boolean) {
         this._preChecksDone = val;
         this.dispatchEvent(new Event('preChecksDone'));
         this.dispatchEvent(new Event('update'));
@@ -75,18 +91,18 @@ export default class ConversionFile extends EventTarget {
     /**
      * Extension of file to convert
      */
-    private get extension (): string | undefined {
+    private get extension(): string | undefined {
         return getFileExtension(this.inputFile.name);
     }
 
-    private get newExtension (): string {
-        return (this.extension === 'paa') ? 'png' : 'paa';
+    private get newExtension(): string {
+        return this.extension === 'paa' ? 'png' : 'paa';
     }
 
     /**
      * Name of converted file
      */
-    public get newName (): string {
+    public get newName(): string {
         const nameWithoutExtension = getFileNameWithoutExtension(this.inputFile.name);
 
         return `${nameWithoutExtension}.${this.newExtension}`;
@@ -95,13 +111,15 @@ export default class ConversionFile extends EventTarget {
     /**
      * Name of input file
      */
-    public get name (): string {
+    public get name(): string {
         return this.inputFile.name;
     }
 
-    public get result (): GradPaaFile | null { return this._result; }
+    public get result(): GradPaaFile | null {
+        return this._result;
+    }
 
-    public download (): void {
+    public download(): void {
         if (this.result === null) return;
 
         download(this.result);
@@ -111,7 +129,7 @@ export default class ConversionFile extends EventTarget {
      * Pre checks include all checks that run actually before converting the file.
      * E.g. if the file is in a supported format or has valid dimensions.
      */
-    private async preChecks (): Promise<void> {
+    private async preChecks(): Promise<void> {
         // check if file is in a supported format
         if (!(await isSupportedFile(this.inputFile))) {
             this.warning = {
@@ -134,13 +152,13 @@ export default class ConversionFile extends EventTarget {
                     const firstTwoBytes = new Uint16Array(ab)[0];
 
                     switch (firstTwoBytes) {
-                        case 0xFF01:
-                        case 0xFF05:
+                        case 0xff01:
+                        case 0xff05:
                             // Valid PAA magic number
                             break;
-                        case 0xFF02:
-                        case 0xFF03:
-                        case 0xFF04:
+                        case 0xff02:
+                        case 0xff03:
+                        case 0xff04:
                         case 0x4444:
                         case 0x1555:
                         case 0x8888:
@@ -169,9 +187,9 @@ export default class ConversionFile extends EventTarget {
                 break;
             case 'svg':
                 {
-                // Firefox throws if you try to draw an SVG to canvas that doesn't have width/height.
-                // In Chrome it loads, but drawImage behaves weirdly.
-                // This function sets width/height if it isn't already set.
+                    // Firefox throws if you try to draw an SVG to canvas that doesn't have width/height.
+                    // In Chrome it loads, but drawImage behaves weirdly.
+                    // This function sets width/height if it isn't already set.
                     const parser = new DOMParser();
                     const text = await new Response(this.inputFile.blob).text();
                     const doc = parser.parseFromString(text, 'image/svg+xml');
@@ -197,7 +215,8 @@ export default class ConversionFile extends EventTarget {
                     if (viewBox === null) {
                         this.warning = {
                             displayText: 'SVGs must have width/height or viewBox',
-                            description: 'SVGs must have either <code>width</code> and <code>height</code> attributes or a valid <code>viewBox</code> attribute, in order to be decoded.'
+                            description:
+                                'SVGs must have either <code>width</code> and <code>height</code> attributes or a valid <code>viewBox</code> attribute, in order to be decoded.'
                         };
                         break;
                     }
@@ -209,7 +228,9 @@ export default class ConversionFile extends EventTarget {
                     const serializer = new XMLSerializer();
                     const newSource = serializer.serializeToString(doc);
 
-                    this.imageData = await blobToImg(new Blob([newSource], { type: 'image/svg+xml' })).then(imageDataFromDrawable);
+                    this.imageData = await blobToImg(new Blob([newSource], { type: 'image/svg+xml' })).then(
+                        imageDataFromDrawable
+                    );
                 }
                 break;
             default:
@@ -217,7 +238,10 @@ export default class ConversionFile extends EventTarget {
                 break;
         }
 
-        if (this.imageData && (Math.log2(this.imageData.width) % 1 !== 0 || Math.log2(this.imageData.height) % 1 !== 0)) {
+        if (
+            this.imageData &&
+            (Math.log2(this.imageData.width) % 1 !== 0 || Math.log2(this.imageData.height) % 1 !== 0)
+        ) {
             this.warning = {
                 displayText: 'Dimensions have to be powers of two',
                 description: `
@@ -242,7 +266,7 @@ export default class ConversionFile extends EventTarget {
         this.preChecksDone = true;
     }
 
-    public async convert (): Promise<void> {
+    public async convert(): Promise<void> {
         if (this.warning !== null) throw new Error('Cannot start conversion with warnings.');
         if (!this.preChecksDone) throw new Error('Conversion started before pre-Checks were done.');
 
@@ -259,7 +283,10 @@ export default class ConversionFile extends EventTarget {
                 this.worker = new ToPAAWorker();
                 // If the preChecks are done we're sure that this.imageData is not null
                 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                const blob = await promisifyWorker<ImageData, Blob>(this.worker, this.imageData!, [this.imageData!.data.buffer]);
+                const blob = await promisifyWorker<ImageData, Blob>(this.worker, this.imageData!, [
+                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                    this.imageData!.data.buffer
+                ]);
 
                 this._result = { blob, name: this.newName };
             }
@@ -277,7 +304,7 @@ export default class ConversionFile extends EventTarget {
         }
     }
 
-    private trackConversion (): void {
+    private trackConversion(): void {
         if (this.result === null) return;
 
         let action: string;
@@ -293,7 +320,9 @@ export default class ConversionFile extends EventTarget {
         gtag('event', action, { event_category: 'conversion', non_interaction: true, event_label: label });
     }
 
-    public cancel (): void {
-        if (this.worker) { this.worker.terminate(); }
+    public cancel(): void {
+        if (this.worker) {
+            this.worker.terminate();
+        }
     }
 }

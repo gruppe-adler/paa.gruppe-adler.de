@@ -7,7 +7,7 @@ window.addEventListener('DOMContentLoaded', () => {
     installServiceWorker(app);
 });
 
-function installServiceWorker (app: GradPaaApplication): void {
+function installServiceWorker(app: GradPaaApplication): void {
     // The service worker only exists in production builds
     if (import.meta.env.DEV || !('serviceWorker' in navigator)) return;
 
@@ -28,11 +28,13 @@ function installServiceWorker (app: GradPaaApplication): void {
             if (result === 'reload') sw.postMessage('skip-waiting');
         });
 
-        navigator.serviceWorker.addEventListener('controllerchange', () => { window.location.reload(); });
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            window.location.reload();
+        });
     }
 }
 
-async function checkForUpdate (): Promise<ServiceWorker | null> {
+async function checkForUpdate(): Promise<ServiceWorker | null> {
     const registration = await navigator.serviceWorker.getRegistration();
 
     if (registration === undefined) return null;
@@ -43,11 +45,15 @@ async function checkForUpdate (): Promise<ServiceWorker | null> {
         registration.addEventListener('updatefound', () => {
             // If updatefound is fired, it means that there's a new service worker being installed.
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-            registration.installing!.addEventListener('statechange', e => {
-                const sw = e.target as ServiceWorker;
+            registration.installing!.addEventListener(
+                'statechange',
+                e => {
+                    const sw = e.target as ServiceWorker;
 
-                if (sw.state === 'installed') resolve(registration.waiting);
-            }, { once: true });
+                    if (sw.state === 'installed') resolve(registration.waiting);
+                },
+                { once: true }
+            );
         });
     });
 }

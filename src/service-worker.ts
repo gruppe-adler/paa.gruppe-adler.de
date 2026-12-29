@@ -24,8 +24,8 @@ googleAnalytics.initialize();
 addEventListener('message', event => {
     switch (event.data) {
         case 'skip-waiting':
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-expect-error
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-expect-error
             skipWaiting();
             break;
     }

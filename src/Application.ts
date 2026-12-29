@@ -15,7 +15,7 @@ export default class GradPaaApplication {
     private readonly snackbarController: SnackbarController;
     private readonly inputElement: HTMLInputElement;
 
-    constructor () {
+    constructor() {
         // OVERLAY CONTROLLER
         this.overlayController = new OverlayController();
         this.overlayController.addEventListener('convert', (e: OverlayConvertEvent) => {
@@ -24,18 +24,22 @@ export default class GradPaaApplication {
 
         // HOME CONTROLLER
         const homeElem = document.getElementById('grad-paa-home');
-        if (homeElem === null) throw new Error('Couldn\'t find home element.');
+        if (homeElem === null) throw new Error("Couldn't find home element.");
         this.homeController = new HomeController(homeElem);
-        this.homeController.addEventListener('convert-files', () => { this.openInput(); });
+        this.homeController.addEventListener('convert-files', () => {
+            this.openInput();
+        });
 
         // INPUT
         this.inputElement = this.setupInput();
 
         // FILE LIST CONTROLLER
         const fileListElem = document.getElementById('grad-paa-file-list');
-        if (fileListElem === null) throw new Error('Couldn\'t find file list element.');
+        if (fileListElem === null) throw new Error("Couldn't find file list element.");
         this.fileListController = new FileListController(fileListElem);
-        this.fileListController.addEventListener('convert-more', () => { this.openInput(); });
+        this.fileListController.addEventListener('convert-more', () => {
+            this.openInput();
+        });
         this.fileListController.addEventListener('download-all', () => {
             this.fileListController.toggleDownloadAllSpinner(true);
 
@@ -48,9 +52,14 @@ export default class GradPaaApplication {
                 zip.file(file.newName, file.result!.blob);
             }
 
-            void zip.generateAsync({ type: 'blob' })
-                .finally(() => { this.fileListController.toggleDownloadAllSpinner(false); })
-                .then(blob => { download({ blob, name: 'gruppe_adler_paa.zip' }); });
+            void zip
+                .generateAsync({ type: 'blob' })
+                .finally(() => {
+                    this.fileListController.toggleDownloadAllSpinner(false);
+                })
+                .then(blob => {
+                    download({ blob, name: 'gruppe_adler_paa.zip' });
+                });
         });
         this.fileListController.addEventListener('delete-all', () => {
             const entries = ConversionService.getInstance().entries();
@@ -79,10 +88,12 @@ export default class GradPaaApplication {
      * Used within constructor. Helper method to create and setup main input element
      * @returns {HTMLInputElement} Created input element
      */
-    private setupInput (): HTMLInputElement {
+    private setupInput(): HTMLInputElement {
         const input = document.createElement('input');
         input.type = 'file';
-        void acceptField().then(accept => { input.accept = accept; });
+        void acceptField().then(accept => {
+            input.accept = accept;
+        });
         input.multiple = true;
         input.style.display = 'none';
 
@@ -103,11 +114,11 @@ export default class GradPaaApplication {
     /**
      * Open main input
      */
-    private openInput (): void {
+    private openInput(): void {
         this.inputElement.click();
     }
 
-    public async showSnackbar (msg: string, options?: SnackbarOptions): Promise<string> {
+    public async showSnackbar(msg: string, options?: SnackbarOptions): Promise<string> {
         return await this.snackbarController.showSnackbar(msg, options);
     }
 }

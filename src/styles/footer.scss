@@ -1,13 +1,13 @@
 body > footer {
     background-color: #010103;
-    color: #FFFFFF;
+    color: #ffffff;
     display: grid;
-    grid-template: "privacy homepage issues" 3rem / .5fr auto .5fr;
+    grid-template: 'privacy homepage issues' 3rem / 0.5fr auto 0.5fr;
 
     @media (max-width: 650px) {
         grid-template:
-            "homepage homepage" 2.5rem
-            "privacy issues" 3rem / auto 1fr;
+            'homepage homepage' 2.5rem
+            'privacy issues' 3rem / auto 1fr;
     }
 
     justify-items: center;
@@ -16,7 +16,7 @@ body > footer {
 
     > * {
         display: flex;
-        grid-column-gap: .25rem;
+        grid-column-gap: 0.25rem;
         align-items: center;
         opacity: 0.5;
 
@@ -28,7 +28,7 @@ body > footer {
             justify-self: flex-end;
         }
     }
-    
+
     a:hover {
         text-decoration: underline;
 

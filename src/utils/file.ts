@@ -5,8 +5,8 @@ import { isSupported } from './mime';
  * Well... because old Edge is shitty af and can't handle the File constructor (see https://stackoverflow.com/a/43241922)
  */
 export interface GradPaaFile {
-    blob: Blob
-    name: string
+    blob: Blob;
+    name: string;
 }
 
 /**
@@ -14,7 +14,7 @@ export interface GradPaaFile {
  * @param {File} file File
  * @returns {boolean} File is supported?
  */
-export async function isSupportedFile ({ blob, name }: GradPaaFile): Promise<boolean> {
+export async function isSupportedFile({ blob, name }: GradPaaFile): Promise<boolean> {
     return await isSupported(blob.type, name);
 }
 
@@ -23,7 +23,7 @@ export async function isSupportedFile ({ blob, name }: GradPaaFile): Promise<boo
  * @param {string} name File name
  * @returns {string|undefined} file extension
  */
-export function getFileExtension (name: string): string | undefined {
+export function getFileExtension(name: string): string | undefined {
     const ext: undefined | string = name.split('.').pop();
 
     return ext?.toLowerCase();
@@ -34,7 +34,7 @@ export function getFileExtension (name: string): string | undefined {
  * @param {string} name File name
  * @returns {string} file name without extension
  */
-export function getFileNameWithoutExtension (name: string): string {
+export function getFileNameWithoutExtension(name: string): string {
     return name.split('.').slice(0, -1).join('.');
 }
 
@@ -42,7 +42,7 @@ export function getFileNameWithoutExtension (name: string): string {
  * Download given file
  * @param {File} file File to download
  */
-export function download ({ blob, name }: GradPaaFile): void {
+export function download({ blob, name }: GradPaaFile): void {
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement('a');
@@ -54,7 +54,9 @@ export function download ({ blob, name }: GradPaaFile): void {
     link.remove();
 
     // we revoke the url only after a delay because old Edge can't handle it otherwise
-    window.setTimeout(() => { URL.revokeObjectURL(url); }, 200);
+    window.setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 200);
 }
 
 /**
@@ -62,7 +64,7 @@ export function download ({ blob, name }: GradPaaFile): void {
  * @param {File} file File to read
  * @returns {Promise<ArrayBuffer>}
  */
-export async function readFile (file: Blob): Promise<ArrayBuffer> {
+export async function readFile(file: Blob): Promise<ArrayBuffer> {
     // Blob.arrayBuffer not supported for Safari 13 :(
     return await new Response(file).arrayBuffer();
 }

@@ -33,7 +33,8 @@ export default defineConfig({
             manifest: {
                 name: 'PAA Converter - Gruppe Adler',
                 short_name: 'GRAD PAA',
-                description: 'Online converter for Arma 3\'s PAA format. Can be used to convert a single or multiple files in bulk and supports paa to png, png to paa, jpg to paa and more.',
+                description:
+                    "Online converter for Arma 3's PAA format. Can be used to convert a single or multiple files in bulk and supports paa to png, png to paa, jpg to paa and more.",
                 theme_color: '#000000',
                 background_color: '#000000',
                 display: 'standalone',
@@ -42,8 +43,18 @@ export default defineConfig({
                 icons: [
                     { src: 'icons/android-chrome-192.png', sizes: '192x192', type: 'image/png' },
                     { src: 'icons/android-chrome-512.png', sizes: '512x512', type: 'image/png' },
-                    { src: 'icons/android-chrome-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-                    { src: 'icons/android-chrome-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+                    {
+                        src: 'icons/android-chrome-maskable-192.png',
+                        sizes: '192x192',
+                        type: 'image/png',
+                        purpose: 'maskable'
+                    },
+                    {
+                        src: 'icons/android-chrome-maskable-512.png',
+                        sizes: '512x512',
+                        type: 'image/png',
+                        purpose: 'maskable'
+                    }
                 ]
             }
         })

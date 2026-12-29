@@ -1,9 +1,9 @@
 import { Dialog } from './Dialog';
 
 interface ChoiceButtonOptions {
-    text: string
-    color?: string
-    primary?: true
+    text: string;
+    color?: string;
+    primary?: true;
 }
 
 export class Choice extends Dialog {
@@ -11,7 +11,7 @@ export class Choice extends Dialog {
     private readonly keyUpEventHandler: (e: KeyboardEvent) => void;
     public readonly promise: Promise<boolean | null>;
 
-    constructor (
+    constructor(
         heading: string,
         content: string | HTMLDivElement,
         okOptions: ChoiceButtonOptions,
@@ -33,7 +33,9 @@ export class Choice extends Dialog {
 
         if (skipOptions !== undefined) {
             const skipButton = Choice.generateButton(skipOptions);
-            skipButton.addEventListener('click', () => { this.resolve(null); });
+            skipButton.addEventListener('click', () => {
+                this.resolve(null);
+            });
             actions.unshift(skipButton);
         }
 
@@ -58,10 +60,17 @@ export class Choice extends Dialog {
         };
         window.addEventListener('keyup', this.keyUpEventHandler);
 
-        void this.promise.finally(() => { window.removeEventListener('keyup', this.keyUpEventHandler); this.close(); });
+        void this.promise.finally(() => {
+            window.removeEventListener('keyup', this.keyUpEventHandler);
+            this.close();
+        });
 
-        okBtn.addEventListener('click', () => { this.resolve(true); });
-        cancelBtn.addEventListener('click', () => { this.resolve(false); });
+        okBtn.addEventListener('click', () => {
+            this.resolve(true);
+        });
+        cancelBtn.addEventListener('click', () => {
+            this.resolve(false);
+        });
 
         if (this.dialogElement !== null) this.dialogElement.style.width = options?.width ?? '600px';
     }
@@ -70,7 +79,7 @@ export class Choice extends Dialog {
      * Most of the time we don't need the actual Choice instance, but only the promise.
      * This is basically a constructor, but instead of the instance the pending promise is returned.
      */
-    public static async new (
+    public static async new(
         heading: string,
         content: string | HTMLDivElement,
         okOptions: ChoiceButtonOptions,
@@ -83,7 +92,7 @@ export class Choice extends Dialog {
         return await choice.promise;
     }
 
-    private static generateButton (options: ChoiceButtonOptions): HTMLButtonElement {
+    private static generateButton(options: ChoiceButtonOptions): HTMLButtonElement {
         const btn = document.createElement('button');
 
         btn.innerHTML = options.text;

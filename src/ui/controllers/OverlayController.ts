@@ -5,7 +5,7 @@
 export class OverlayConvertEvent extends Event {
     public readonly filesToConvert: File[];
 
-    constructor (fileList: FileList, init?: EventInit) {
+    constructor(fileList: FileList, init?: EventInit) {
         super('convert', init);
 
         this.filesToConvert = Array.from(fileList);
@@ -35,7 +35,7 @@ export default class OverlayController extends EventTarget {
     private readonly overlayElement: HTMLElement;
     private dragTimeOut: number | null = null;
 
-    constructor () {
+    constructor() {
         super();
 
         this.overlayElement = document.createElement('div');
@@ -44,10 +44,16 @@ export default class OverlayController extends EventTarget {
 
         this.toggleOverlay(false);
 
-        document.body.addEventListener('dragover', e => { this.onDrag(e); });
+        document.body.addEventListener('dragover', e => {
+            this.onDrag(e);
+        });
 
-        this.overlayElement.addEventListener('drop', e => { this.onDrop(e); });
-        this.overlayElement.addEventListener('dragover', e => { e.preventDefault(); });
+        this.overlayElement.addEventListener('drop', e => {
+            this.onDrop(e);
+        });
+        this.overlayElement.addEventListener('dragover', e => {
+            e.preventDefault();
+        });
     }
 
     /**
@@ -55,19 +61,21 @@ export default class OverlayController extends EventTarget {
      * Show's / hide's overlay while files are dragged over body.
      * @param event Drag event
      */
-    private onDrag (event: DragEvent): void {
+    private onDrag(event: DragEvent): void {
         if (!dragEventContainsFiles(event)) return;
 
         this.toggleOverlay(true);
         if (this.dragTimeOut !== null) window.clearTimeout(this.dragTimeOut);
-        this.dragTimeOut = window.setTimeout(() => { this.toggleOverlay(false); }, 100);
+        this.dragTimeOut = window.setTimeout(() => {
+            this.toggleOverlay(false);
+        }, 100);
     }
 
     /**
      * Drop event listener for overlay element
      * @param event Drag event
      */
-    private onDrop (event: DragEvent): void {
+    private onDrop(event: DragEvent): void {
         event.preventDefault();
         event.stopPropagation();
 
@@ -82,7 +90,7 @@ export default class OverlayController extends EventTarget {
      * Toggle (show / hide) overlay element
      * @param isShown whether to show or hide element
      */
-    private toggleOverlay (isShown: boolean): void {
+    private toggleOverlay(isShown: boolean): void {
         if (isShown) {
             this.overlayElement.classList.add('grad-paa-overlay--shown');
         } else {

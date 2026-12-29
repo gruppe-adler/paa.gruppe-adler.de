@@ -6,15 +6,15 @@ import ConversionFile from './File';
 class Queue<T> {
     private readonly arr: T[] = [];
 
-    public enqueue (item: T): number {
+    public enqueue(item: T): number {
         return this.arr.push(item);
     }
 
-    public dequeue (): T | null {
+    public dequeue(): T | null {
         return this.arr.shift() ?? null;
     }
 
-    public remove (item: T): T | null {
+    public remove(item: T): T | null {
         const index = this.arr.indexOf(item);
         if (index > -1) {
             this.arr.splice(index, 1);
@@ -24,13 +24,13 @@ class Queue<T> {
         return null;
     }
 
-    public moveToFront (item: T): void {
+    public moveToFront(item: T): void {
         this.remove(item);
 
         this.arr.unshift(item);
     }
 
-    public get size (): number {
+    public get size(): number {
         return this.arr.length;
     }
 }
@@ -47,7 +47,7 @@ export default class ConversionService extends EventTarget {
     /**
      * Singleton pattern getInstance method
      */
-    public static getInstance (): ConversionService {
+    public static getInstance(): ConversionService {
         if (ConversionService.instance === null) {
             ConversionService.instance = new ConversionService();
         }
@@ -59,7 +59,7 @@ export default class ConversionService extends EventTarget {
      * Add new files to convert
      * @param newFiles Files to convert
      */
-    public async convertFiles (...newFiles: File[]): Promise<void> {
+    public async convertFiles(...newFiles: File[]): Promise<void> {
         if (newFiles.length === 0) return;
 
         // takenNames is a map containing file-names as keys and the file-id as value
@@ -91,14 +91,18 @@ export default class ConversionService extends EventTarget {
                     el.innerHTML = `<p>Do you want to replace the existing file or rename the new file "${newName}".</p>`;
 
                     if (remainingFilesWithTakenNames > 0) {
-                        el.innerHTML = el.innerHTML + `
+                        el.innerHTML =
+                            el.innerHTML +
+                            `
                             <p style="display: flex; align-items: center; margin-top: .5rem; margin-bottom: -1rem;">
                                 <input type="checkbox" style="margin-left: 0;" />
                                 <label>Do this for all current items</label>
                             </p>`;
 
                         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                        el.querySelector('input')!.addEventListener('change', e => { applyForAll = (e.target as HTMLInputElement).checked; });
+                        el.querySelector('input')!.addEventListener('change', e => {
+                            applyForAll = (e.target as HTMLInputElement).checked;
+                        });
                     }
 
                     result = await Choice.new(
@@ -116,19 +120,19 @@ export default class ConversionService extends EventTarget {
 
                 switch (result) {
                     case null:
-                    // Skip
+                        // Skip
                         continue;
                     case true:
-                    // Replace
+                        // Replace
                         {
-                        // we checked this a few lines above
-                        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                            // we checked this a few lines above
+                            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                             const existingId = takenNames.get(file.name)!;
                             this.cancelID(existingId);
                         }
                         break;
                     case false:
-                    // Rename
+                        // Rename
                         file.name = newName;
                         break;
                 }
@@ -138,10 +142,14 @@ export default class ConversionService extends EventTarget {
             const conversionFile = new ConversionFile(file, id);
             this.files.set(id, conversionFile);
             this.dispatchEvent(new ConversionEvent('added', conversionFile));
-            conversionFile.addEventListener('preChecksDone', () => {
-                this.queue.enqueue(id);
-                this.run();
-            }, { once: true });
+            conversionFile.addEventListener(
+                'preChecksDone',
+                () => {
+                    this.queue.enqueue(id);
+                    this.run();
+                },
+                { once: true }
+            );
             conversionFile.addEventListener('update', () => {
                 this.dispatchEvent(new ConversionEvent('update', conversionFile));
             });
@@ -152,7 +160,7 @@ export default class ConversionService extends EventTarget {
      * Cancel file by ID
      * @param id ID of conversion file to cancel
      */
-    public cancelID (id: string): void {
+    public cancelID(id: string): void {
         const file = this.files.get(id);
 
         if (!file) return;
@@ -168,7 +176,7 @@ export default class ConversionService extends EventTarget {
      * Prioritize file by ID
      * @param id ID of conversion file to prioritize
      */
-    public prioritizeID (id: string): void {
+    public prioritizeID(id: string): void {
         const file = this.files.get(id);
 
         if (!file) return;
@@ -179,7 +187,7 @@ export default class ConversionService extends EventTarget {
     /**
      * RUN
      */
-    private run (): void {
+    private run(): void {
         while (this.queue.size > 0 && this.runningConversions < MAX_RUNNING_CONVERSIONS) {
             // dequeue will return an item, because we just checked the size
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -200,7 +208,7 @@ export default class ConversionService extends EventTarget {
     /**
      * Generate ID for new file
      */
-    private generateID (): string {
+    private generateID(): string {
         let id = Math.random().toString(36).substr(2, 9);
 
         while (this.takenIds.has(id)) {
@@ -215,14 +223,14 @@ export default class ConversionService extends EventTarget {
     /**
      * The length property returns the number of files currently handled by this service.
      */
-    public get length (): number {
+    public get length(): number {
         return this.files.size;
     }
 
     /**
      * @returns Iterator for all files
      */
-    public entries (): IterableIterator<[string, ConversionFile]> {
+    public entries(): IterableIterator<[string, ConversionFile]> {
         return this.files.entries();
     }
 }
