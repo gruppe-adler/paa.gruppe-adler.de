@@ -13,7 +13,9 @@ const SUPPORTED_MIME_TYPES = (async () => {
         ['image/svg+xml', 'SVG'],
         ['image/bmp', 'BMP'],
         ['image/gif', 'GIF'],
-        ['image/x-icon', 'ICO']
+        // Depending on the operating system, browsers report one or the other for .ico files
+        ['image/x-icon', 'ICO'],
+        ['image/vnd.microsoft.icon', 'ICO']
     ];
 
     const checkedTypes = await Promise.all([
@@ -66,7 +68,7 @@ export async function acceptField(): Promise<string> {
  * @returns Names of supported formats
  */
 export async function supportedNames(): Promise<string[]> {
-    return Array.from((await SUPPORTED_MIME_TYPES).values());
+    return Array.from(new Set((await SUPPORTED_MIME_TYPES).values()));
 }
 
 async function checkSupport(entry: [string, string], url: string): Promise<[string, string] | undefined> {
