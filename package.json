@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && npm run build-only",
     "build-only": "vite build",
-    "lint": "eslint ./src"
+    "lint": "eslint ./src",
+    "format": "prettier --write ."
   },
   "repository": "github:gruppe-adler/paa.gruppe-adler.de",
   "keywords": [],
@@ -22,6 +23,9 @@
   "devDependencies": {
     "@types/gtag.js": "^0.0.14",
     "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "prettier": "^3.10.3",
     "sass": "^1.109.0",
     "typescript": "^5.2.2",
     "typescript-eslint": "^8.79.0",
