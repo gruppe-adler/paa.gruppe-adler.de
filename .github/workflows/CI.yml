@@ -8,7 +8,7 @@ jobs:
     name: Lint
     steps:
       - name: 'Checkout  the source code from GitHub'
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Install dependencies
         run: npm ci
       - name: Lint
@@ -18,7 +18,7 @@ jobs:
     name: End-to-end tests
     steps:
       - name: 'Checkout  the source code from GitHub'
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Install dependencies
         run: npm ci
       - name: Install browsers
@@ -38,14 +38,14 @@ jobs:
     needs: [lint, e2e]
     steps:
       - name: 'Checkout  the source code from GitHub'
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Install dependencies
         run: npm ci
       - name: Build
         run: npm run-script build
       - name: Deploy
         if: ${{ github.ref == 'refs/heads/master' }}
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           cname: paa.gruppe-adler.de
