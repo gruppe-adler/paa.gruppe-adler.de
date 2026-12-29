@@ -2,7 +2,7 @@
 
 The app bundles dependencies which contain the following licenses:
 
-## jszip - 3.10.1 ((MIT OR GPL-3.0-or-later))
+## jszip - 3.10.2 ((MIT OR GPL-3.0-or-later))
 
 JSZip is dual licensed. At your choice you may use it under the MIT license *or* the GPLv3
 license.
@@ -656,7 +656,7 @@ copy of the Program in return for a fee.
 
                      END OF TERMS AND CONDITIONS
 
-## lottie-web - 5.12.2 (MIT)
+## lottie-web - 5.13.0 (MIT)
 
 The MIT License (MIT)
 
