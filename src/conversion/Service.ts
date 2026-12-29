@@ -42,7 +42,7 @@ export default class ConversionService extends EventTarget {
     private readonly files = new Map<string, ConversionFile>();
     private readonly takenIds = new Set<string>();
     private readonly queue = new Queue<string>();
-    private runningConversions = 0;
+    private readonly runningConversions = new Set<string>();
 
     /**
      * Singleton pattern getInstance method
@@ -169,6 +169,9 @@ export default class ConversionService extends EventTarget {
         this.files.delete(id);
         this.queue.remove(id);
 
+        // A cancelled conversion never finishes, so its slot has to be freed here
+        if (this.runningConversions.delete(id)) this.run();
+
         this.dispatchEvent(new ConversionEvent('removed', file));
     }
 
@@ -188,7 +191,7 @@ export default class ConversionService extends EventTarget {
      * RUN
      */
     private run(): void {
-        while (this.queue.size > 0 && this.runningConversions < MAX_RUNNING_CONVERSIONS) {
+        while (this.queue.size > 0 && this.runningConversions.size < MAX_RUNNING_CONVERSIONS) {
             // dequeue will return an item, because we just checked the size
             // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             const id = this.queue.dequeue()!;
@@ -197,9 +200,9 @@ export default class ConversionService extends EventTarget {
 
             if (file.warning !== null) continue;
 
-            this.runningConversions++;
+            this.runningConversions.add(id);
             void file.convert().finally(() => {
-                this.runningConversions--;
+                this.runningConversions.delete(id);
                 this.run();
             });
         }
