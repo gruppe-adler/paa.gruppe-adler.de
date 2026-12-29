@@ -13,7 +13,6 @@
   "author": "Gruppe Adler",
   "license": "MIT",
   "dependencies": {
-    "@ungap/event-target": "^0.2.4",
     "jszip": "^3.10.1",
     "lottie-web": "^5.12.2",
     "workbox-core": "^7.0.0",

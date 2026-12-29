@@ -1,5 +1,3 @@
-import EventTarget from '@ungap/event-target'; // Polyfill for Safari 13
-
 import { Choice } from '@/ui/Choice';
 import { getFileExtension, getFileNameWithoutExtension, type GradPaaFile } from '@/utils/file';
 import ConversionEvent from './Event';
