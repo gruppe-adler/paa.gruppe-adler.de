@@ -7,6 +7,7 @@
         "moduleResolution": "bundler",
         "strictNullChecks": true,
         "skipLibCheck": true,
+        "types": ["gtag.js"],
         "paths": {
             "@/*": ["./src/*"]
         }

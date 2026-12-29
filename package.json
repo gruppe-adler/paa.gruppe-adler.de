@@ -7,6 +7,7 @@
     "build": "tsc --noEmit && npm run build-only",
     "build-only": "vite build",
     "lint": "eslint ./src",
+    "test:e2e": "playwright test",
     "format": "prettier --write ."
   },
   "repository": "github:gruppe-adler/paa.gruppe-adler.de",
@@ -21,7 +22,9 @@
     "workbox-precaching": "^7.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/gtag.js": "^0.0.14",
+    "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",

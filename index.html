@@ -79,7 +79,7 @@
         </noscript>
 
         <!-- Home page -->
-        <main id="grad-paa-home">
+        <main id="grad-paa-home" data-testid="home">
             <button
                 class="grad-paa-btn--not-responsive"
                 style="align-self: flex-end; opacity: 0; transition: 0.5s opacity linear"
@@ -89,7 +89,11 @@
                 <i class="material-icons-round" aria-hidden="true">get_app</i>
                 <span>Install</span>
             </button>
-            <div style="height: 30vh; width: 30vh; min-height: 15rem; min-width: 15rem" data-grad-paa-lottie>
+            <div
+                style="height: 30vh; width: 30vh; min-height: 15rem; min-width: 15rem"
+                data-grad-paa-lottie
+                data-testid="logo"
+            >
                 <img src="/src/assets/img/logo.png" alt="" style="width: 100%; height: 100%" />
             </div>
             <h1>ARMA 3 PAA CONVERTER</h1>
@@ -116,6 +120,7 @@
             <button
                 class="grad-paa-btn--not-responsive grad-paa-btn--primary grad-paa-btn--loader"
                 data-grad-paa-convert
+                data-testid="convert-files"
                 type="button"
             >
                 <i class="material-icons-round" aria-hidden="true">add</i>
@@ -147,7 +152,12 @@
                 <i aria-hidden="true" class="material-icons-round">delete_sweep</i>
                 <span>Delete all files</span>
             </button>
-            <button data-grad-paa-download-all class="grad-paa-btn--not-responsive grad-paa-btn--primary" type="button">
+            <button
+                data-grad-paa-download-all
+                data-testid="download-all"
+                class="grad-paa-btn--not-responsive grad-paa-btn--primary"
+                type="button"
+            >
                 <i aria-hidden="true" class="material-icons-round">get_app</i>
                 <span>Download all</span>
             </button>

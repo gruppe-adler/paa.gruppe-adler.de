@@ -33,11 +33,12 @@ export default class FileItemController {
      */
     private initialRender(): void {
         this.element.classList.add('grad-paa-file-item');
+        this.element.dataset.testid = 'file-item';
 
         this.element.innerHTML = `
             <i class="material-icons-round grad-paa-file-item__icon">insert_photo</i>
             <span class="grad-paa-file-item__name">
-                <span>${this.file.newName}</span>
+                <span data-testid="file-item-name">${this.file.newName}</span>
                 <span style="opacity: 0.5; margin-left: .5rem;">from ${this.file.name}</span>
             </span>
             <div class="grad-paa-file-item__main-action"></div>
@@ -111,6 +112,9 @@ export default class FileItemController {
         this.element.querySelectorAll('.grad-paa-file-item__message').forEach(x => {
             x.remove();
         });
+
+        const mainAction = this.element.querySelector<HTMLElement>('.grad-paa-file-item__main-action');
+        if (mainAction) mainAction.dataset.testid = `file-item-main-action-${this.file.state}`;
 
         const moreActions: HTMLLIElement[] = [];
 

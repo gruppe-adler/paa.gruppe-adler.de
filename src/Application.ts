@@ -96,6 +96,7 @@ export default class GradPaaApplication {
         });
         input.multiple = true;
         input.style.display = 'none';
+        input.dataset.testid = 'file-input';
 
         input.addEventListener('change', () => {
             if (!input.files) return;

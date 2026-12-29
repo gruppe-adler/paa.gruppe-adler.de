@@ -17,6 +17,7 @@ export default class SnackbarController {
     public async showSnackbar(message: string, options: SnackbarOptions = {}): Promise<string> {
         const el = document.createElement('div');
         el.className = 'grad-paa-snackbar grad-paa-snackbar--enter-leave';
+        el.dataset.testid = 'snackbar';
         const timeout = options.timeout ?? (options.actions === undefined ? 5000 : 0);
         const actions = options.actions ?? ['Dismiss'];
 
@@ -44,6 +45,7 @@ export default class SnackbarController {
             for (const action of actions) {
                 const btn = document.createElement('button');
                 btn.innerText = action.toUpperCase();
+                btn.dataset.testid = `snackbar-action-${action.toLowerCase()}`;
                 el.appendChild(btn);
 
                 btn.addEventListener('click', () => {
