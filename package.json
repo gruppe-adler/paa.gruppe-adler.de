@@ -15,15 +15,15 @@
   "author": "Gruppe Adler",
   "license": "MIT",
   "dependencies": {
-    "jszip": "^3.10.1",
-    "lottie-web": "^5.12.2",
+    "jszip": "^3.10.2",
+    "lottie-web": "^5.13.0",
     "workbox-core": "^7.0.0",
     "workbox-google-analytics": "^7.0.0",
     "workbox-precaching": "^7.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/gtag.js": "^0.0.14",
+    "@types/gtag.js": "^0.0.20",
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
