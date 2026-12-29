@@ -58,24 +58,38 @@ for (const { paa, png } of [
     });
 }
 
-for (const { png, type } of [
-    { png: 'opaque.png', type: PAA_DXT1 },
-    { png: 'alpha.png', type: PAA_DXT5 },
+for (const { file, reference = file, type = PAA_DXT1, mimeType } of [
+    { file: 'opaque.png' },
+    { file: 'alpha.png', type: PAA_DXT5 },
     // 2048 x 2048 RGBA pixels are 16 MB, which is exactly the initial WebAssembly memory
-    { png: 'large.png', type: PAA_DXT1 }
+    { file: 'large.png' },
+    { file: 'wide.png' },
+    { file: 'small.jpg', reference: 'small.png' },
+    { file: 'small.bmp', reference: 'small.png' },
+    { file: 'small.gif', reference: 'small.png' },
+    { file: 'small.webp', reference: 'small.png' },
+    // Depending on the operating system, browsers report one or the other for .ico files
+    { file: 'small.ico', reference: 'small.png', mimeType: 'image/x-icon' },
+    { file: 'small.ico', reference: 'small.png', mimeType: 'image/vnd.microsoft.icon' },
+    { file: 'small.avif', reference: 'small.png' }
 ]) {
-    test(`round-trips ${png} through PAA`, async ({ page }) => {
-        const paaName = png.replace('.png', '.paa');
+    test(`round-trips ${file}${mimeType ? ` (${mimeType})` : ''} through PAA`, async ({ page }) => {
+        const paaName = file.replace(/\.\w+$/, '.paa');
+        const source = await readFile(fixture(file));
 
         await page.goto('/');
-        await page.getByTestId('file-input').setInputFiles(fixture(png));
+        await page
+            .getByTestId('file-input')
+            .setInputFiles(mimeType === undefined ? fixture(file) : { name: file, mimeType, buffer: source });
         const paa = await download(fileItem(page, paaName).getByTestId('file-item-main-action-done'));
         expect(paa.data.readUInt16LE(0)).toBe(type);
 
         await page.getByTestId('file-input').setInputFiles({ name: paaName, mimeType: '', buffer: paa.data });
-        const result = await download(fileItem(page, png).getByTestId('file-item-main-action-done'));
+        const result = await download(
+            fileItem(page, paaName.replace('.paa', '.png')).getByTestId('file-item-main-action-done')
+        );
 
-        await expectPngsToMatch(page, result.data, await readFile(fixture(png)), TOLERANCE);
+        await expectPngsToMatch(page, result.data, await readFile(fixture(reference)), TOLERANCE);
     });
 }
 

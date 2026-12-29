@@ -43,7 +43,7 @@ export default class FileItemController {
             </span>
             <div class="grad-paa-file-item__main-action"></div>
             <div class="grad-paa-file-item__more">
-                <i class="material-icons-round">more_vert</i>
+                <i class="material-icons-round" data-testid="file-item-more">more_vert</i>
                 <ul></ul>
             </div>
         `;
@@ -125,6 +125,7 @@ export default class FileItemController {
 
                     const msg = document.createElement('div');
                     msg.className = 'grad-paa-file-item__message';
+                    msg.dataset.testid = 'file-item-message';
                     msg.style.color = 'var(--color-warning)';
                     msg.innerHTML = `<span>${this.file.warning?.displayText}</span><i class="material-icons-round" style="font-size: 0.95em; vertical-align: middle; cursor: pointer; opacity: 0.5; margin-left: .2em;">help</i>`;
                     msg.querySelector('i')?.addEventListener('click', () => {
@@ -144,6 +145,7 @@ export default class FileItemController {
 
                     const msg = document.createElement('div');
                     msg.className = 'grad-paa-file-item__message';
+                    msg.dataset.testid = 'file-item-message';
                     msg.style.color = 'var(--color-error)';
                     msg.innerHTML =
                         'An error occurred. Click <span style="text-decoration: underline; cursor: pointer;" data-grad-paa>here</span> to see the details.';
@@ -258,6 +260,7 @@ export default class FileItemController {
         callback: (this: FileItemController, ev: MouseEvent) => void
     ): HTMLLIElement {
         const li = document.createElement('li');
+        li.dataset.testid = `file-item-action-${displayName.toLowerCase().replace(/ /g, '-')}`;
 
         li.innerHTML = `
             <i class="material-icons-round" aria-hidden="true">${icon}</i>
@@ -304,7 +307,7 @@ export default class FileItemController {
         content.innerHTML = `
             <p>The following error occurred, while trying to convert your file:</p>
             <pre style="padding: .5rem; background-color: rgba(0,0,0,0.1); color: var(--color-error); border-radius: .25rem; white-space: break-spaces;">${this.file.error}</pre>
-            <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" type="button">Report Error</button>
+            <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" data-testid="report-error" type="button">Report Error</button>
         `;
 
         content.querySelector('button')?.addEventListener('click', () => {

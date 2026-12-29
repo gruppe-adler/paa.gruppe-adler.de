@@ -95,7 +95,7 @@ export default class ConversionService extends EventTarget {
                             el.innerHTML +
                             `
                             <p style="display: flex; align-items: center; margin-top: .5rem; margin-bottom: -1rem;">
-                                <input type="checkbox" style="margin-left: 0;" />
+                                <input type="checkbox" style="margin-left: 0;" data-testid="apply-to-all" />
                                 <label>Do this for all current items</label>
                             </p>`;
 

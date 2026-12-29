@@ -40,6 +40,7 @@ export default class OverlayController extends EventTarget {
 
         this.overlayElement = document.createElement('div');
         this.overlayElement.id = 'grad-paa-overlay';
+        this.overlayElement.dataset.testid = 'overlay';
         document.body.appendChild(this.overlayElement);
 
         this.toggleOverlay(false);

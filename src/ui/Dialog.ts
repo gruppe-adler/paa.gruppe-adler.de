@@ -16,6 +16,7 @@ export class Dialog {
     constructor(heading: string, content: HTMLDivElement, options?: { close?: boolean; actions?: HTMLElement[] }) {
         this.element = document.createElement('div');
         this.element.className = 'grad-paa-dialog';
+        this.element.dataset.testid = 'dialog';
 
         this.element.appendChild(template.content.cloneNode(true));
         document.body.appendChild(this.element);

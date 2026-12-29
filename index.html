@@ -141,14 +141,14 @@
         </main>
 
         <!-- File list -->
-        <main id="grad-paa-file-list" style="display: none">
+        <main id="grad-paa-file-list" data-testid="file-list" style="display: none">
             <h1 style="margin: 0">PAA CONVERTER</h1>
-            <button data-grad-paa-convert-more type="button">
+            <button data-grad-paa-convert-more data-testid="convert-more" type="button">
                 <i aria-hidden="true" class="material-icons-round">add</i>
                 <span>Convert more</span>
             </button>
             <ul></ul>
-            <button data-grad-paa-delete-all style="justify-self: flex-start" type="button">
+            <button data-grad-paa-delete-all data-testid="delete-all" style="justify-self: flex-start" type="button">
                 <i aria-hidden="true" class="material-icons-round">delete_sweep</i>
                 <span>Delete all files</span>
             </button>
@@ -198,7 +198,7 @@
         </footer>
 
         <!-- Feedback Popup -->
-        <div class="grad-paa-dialog" id="feedback">
+        <div class="grad-paa-dialog" id="feedback" data-testid="feedback">
             <div class="grad-paa-dialog__backdrop"></div>
             <div class="grad-paa-dialog__dialog" style="width: 600px">
                 <h2 class="grad-paa-dialog__heading">Any Feedback?</h2>

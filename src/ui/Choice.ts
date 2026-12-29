@@ -97,6 +97,7 @@ export class Choice extends Dialog {
 
         btn.innerHTML = options.text;
         btn.classList.add('grad-paa-btn--not-responsive');
+        btn.dataset.testid = `dialog-action-${options.text.toLowerCase().replace(/ /g, '-')}`;
 
         if (options.color !== undefined) btn.style.setProperty('--button-color', options.color);
         if (options.primary) btn.classList.add('grad-paa-btn--primary');

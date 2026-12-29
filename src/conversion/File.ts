@@ -137,7 +137,7 @@ export default class ConversionFile extends EventTarget {
                 description: `
                     <p>The file you uploaded is not in a supported format.</p>
                     <p>We support the following file formats:</p>
-                    <p style="line-height: 2.5em; font-weight: bold;">${(await supportedNames()).map(x => `<code style="background-color: var(--color-container); padding: 0.5em 0.75em; border-radius: 1000px;">${x}</code>`).join(' ')}</p>
+                    <p style="line-height: 2.5em; font-weight: bold;">${(await supportedNames()).map(x => `<code data-testid="supported-format" style="background-color: var(--color-container); padding: 0.5em 0.75em; border-radius: 1000px;">${x}</code>`).join(' ')}</p>
                     <p><i>Different web browsers may support more / less formats.</i></p>
                     `
             };
@@ -178,7 +178,7 @@ export default class ConversionFile extends EventTarget {
                                 displayText: 'Invalid PAA file',
                                 description: `
                             <p>Seems like your file is not a valid PAA file.</p>
-                            <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" data-grad-paa-open-feedback type="button">Report Error</button>
+                            <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" data-grad-paa-open-feedback data-testid="report-error" type="button">Report Error</button>
                         `
                             };
                             break;
@@ -200,7 +200,7 @@ export default class ConversionFile extends EventTarget {
                             displayText: 'Invalid SVG image',
                             description: `
                             <p>Seems like your file is not a valid SVG image.</p>
-                            <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" data-grad-paa-open-feedback type="button">Report Error</button>
+                            <button class="grad-paa-btn--primary grad-paa-btn--not-responsive" style="float: right;" data-grad-paa-open-feedback data-testid="report-error" type="button">Report Error</button>
                         `
                         };
                         break;
