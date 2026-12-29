@@ -1,7 +1,7 @@
 import EventTarget from '@ungap/event-target'; // Polyfill for Safari 13
 
 import Lottie, { type AnimationItem as LottieAnimationItem } from 'lottie-web';
-import * as lottieData from '@/assets/logo.json';
+import lottieData from '@/assets/logo.json';
 
 export default class HomeController extends EventTarget {
     private readonly element: HTMLElement;

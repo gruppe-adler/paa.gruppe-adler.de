@@ -1,9 +1,10 @@
 {
     "compilerOptions": {
         "target": "es6",
-        "module": "es6",
+        "module": "es2020",
+        "lib": ["es2018", "dom", "dom.iterable"],
         "resolveJsonModule": true,
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "strictNullChecks": true,
         "skipLibCheck": true,
         "paths": {

@@ -16,6 +16,7 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest 
     name: Build and deploy to GH Pages
+    needs: lint
     steps:
     - name: 'Checkout  the source code from GitHub'
       uses: actions/checkout@v2

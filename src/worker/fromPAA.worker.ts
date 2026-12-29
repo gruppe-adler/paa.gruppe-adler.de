@@ -1,6 +1,6 @@
 import init from '@/utils/aff';
 import { readFile } from '@/utils/file';
-import webAssemblyURL from '@/assets/grad_aff_paa.wasm';
+import webAssemblyURL from '@/assets/grad_aff_paa.wasm?url';
 
 const AFF_PROMISE = init(webAssemblyURL);
 

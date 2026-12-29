@@ -3,10 +3,10 @@
 It is a offline-capable Progressive Web App (PWA) powered by [grad_aff_wasm](https://github.com/gruppe-adler/grad_aff_wasm), which is the WebAssembly version of [grad_aff](https://github.com/gruppe-adler/grad_aff) an Arma File Format C++ library by Gruppe Adler.
 
 ## Building locally
-This is a easy webpack setup, so the procedure is fairly simple:
+This is a easy Vite setup, so the procedure is fairly simple:
 - Clone the repository
 - Install all dependencies with `npm install`
-- Start the development server (`http://localhost:3000`) via `npm run serve`
+- Start the development server (`http://localhost:5173`) via `npm run dev`
 - Build the app (to only html/css/js) with `npm run build`
 
 ## Impressum

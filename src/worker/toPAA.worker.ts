@@ -1,6 +1,6 @@
 import init from '@/utils/aff';
 import { PAA_MIME_TYPE } from '@/utils/mime';
-import webAssemblyURL from '@/assets/grad_aff_paa.wasm';
+import webAssemblyURL from '@/assets/grad_aff_paa.wasm?url';
 
 const AFF_PROMISE = init(webAssemblyURL);
 

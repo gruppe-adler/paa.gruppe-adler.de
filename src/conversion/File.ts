@@ -5,10 +5,8 @@ import { blobToImg, imageDataFromBlob, imageDataFromDrawable, imageDataToBlob } 
 import { promisifyWorker } from '@/utils/worker';
 import { supportedNames } from '@/utils/mime';
 
-/* eslint-disable import/no-webpack-loader-syntax, import/default */
-import fromPAAWorkerURL from 'worker-plugin/loader!@/worker/fromPAA.worker';
-import toPAAWorkerURL from 'worker-plugin/loader!@/worker/toPAA.worker';
-/* eslint-enable import/no-webpack-loader-syntax, import/default */
+import FromPAAWorker from '@/worker/fromPAA.worker?worker';
+import ToPAAWorker from '@/worker/toPAA.worker?worker';
 
 interface ConversionFileWarning {
     displayText: string
@@ -253,14 +251,14 @@ export default class ConversionFile extends EventTarget {
         try {
             if (this.extension === 'paa') {
                 // convert paa to png
-                this.worker = new Worker(fromPAAWorkerURL);
+                this.worker = new FromPAAWorker();
                 this.imageData = await promisifyWorker<Blob, ImageData>(this.worker, this.inputFile.blob);
 
                 const blob = await imageDataToBlob(this.imageData);
 
                 this._result = { blob, name: this.newName };
             } else {
-                this.worker = new Worker(toPAAWorkerURL);
+                this.worker = new ToPAAWorker();
                 // If the preChecks are done we're sure that this.imageData is not null
                 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 const blob = await promisifyWorker<ImageData, Blob>(this.worker, this.imageData!, [this.imageData!.data.buffer]);

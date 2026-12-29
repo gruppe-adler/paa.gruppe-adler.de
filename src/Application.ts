@@ -1,4 +1,4 @@
-import * as JSZip from 'jszip';
+import JSZip from 'jszip';
 
 import OverlayController, { type OverlayConvertEvent } from '@/ui/controllers/OverlayController';
 import HomeController from '@/ui/controllers/HomeController';

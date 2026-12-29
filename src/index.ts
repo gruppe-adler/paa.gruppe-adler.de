@@ -8,7 +8,8 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function installServiceWorker (app: GradPaaApplication): void {
-    if (!('serviceWorker' in navigator)) return;
+    // The service worker only exists in production builds
+    if (import.meta.env.DEV || !('serviceWorker' in navigator)) return;
 
     const hasController = navigator.serviceWorker.controller !== null;
 

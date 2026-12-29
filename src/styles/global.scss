@@ -1,13 +1,13 @@
-@import './colors.scss';
-@import './ieHint.scss';
-@import './footer.scss';
-@import './home.scss';
-@import './overlay.scss';
-@import './fileList.scss';
-@import './dialog.scss';
-@import './snackbar.scss';
-@import './feedback.scss';
-@import './fonts.scss';
+@use './colors.scss';
+@use './ieHint.scss';
+@use './footer.scss';
+@use './home.scss';
+@use './overlay.scss';
+@use './fileList.scss';
+@use './dialog.scss';
+@use './snackbar.scss';
+@use './feedback.scss';
+@use './fonts.scss';
 
 body, html {
     width: 100vw;
