@@ -69,7 +69,7 @@ export async function supportedNames (): Promise<string[]> {
 async function checkSupport (entry: [string, string], url: string): Promise<[string, string] | undefined> {
     try {
         await loadImage(url);
-    } catch (err) {
+    } catch {
         return undefined;
     }
 

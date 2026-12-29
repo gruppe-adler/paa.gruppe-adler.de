@@ -1,4 +1,4 @@
-/* eslint-disable camelcase, @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 const NULL_POINTER = 0;
 
 interface AFFExports extends WebAssembly.Exports {
