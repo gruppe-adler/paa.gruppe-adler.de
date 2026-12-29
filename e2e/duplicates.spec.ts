@@ -46,6 +46,16 @@ test('replaces the existing file with the new one', async ({ page }) => {
     expect(paa.data.readUInt16LE(0)).toBe(PAA_DXT5);
 });
 
+test('replaces the existing file when Enter is pressed', async ({ page }) => {
+    await addSameNameTwice(page);
+
+    await page.keyboard.press('Enter');
+
+    await expect(page.getByTestId('file-item')).toHaveCount(1);
+    const paa = await download(page.getByTestId('file-item-main-action-done'));
+    expect(paa.data.readUInt16LE(0)).toBe(PAA_DXT5);
+});
+
 test('skips the new file', async ({ page }) => {
     await addSameNameTwice(page);
 

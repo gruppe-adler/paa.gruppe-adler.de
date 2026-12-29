@@ -41,4 +41,6 @@ test('deletes all files only after confirmation', async ({ page }) => {
     await page.getByTestId('dialog-action-delete-all').click();
     await expect(page.getByTestId('file-item')).toHaveCount(0);
     await expect(page.getByTestId('home')).toBeVisible();
+    // The logo animation is set up again, but not twice
+    await expect(page.getByTestId('logo').locator('canvas')).toHaveCount(1);
 });

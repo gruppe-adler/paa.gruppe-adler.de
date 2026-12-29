@@ -84,6 +84,7 @@
                 class="grad-paa-btn--not-responsive"
                 style="align-self: flex-end; opacity: 0; transition: 0.5s opacity linear"
                 data-grad-paa-install
+                data-testid="install"
                 type="button"
             >
                 <i class="material-icons-round" aria-hidden="true">get_app</i>
@@ -191,7 +192,7 @@
             >
                 gruppe-adler.de
             </a>
-            <a href="#feedback">
+            <a href="#feedback" data-testid="feedback-link">
                 <i aria-hidden="true" class="material-icons-round">feedback</i>
                 <span>Feedback</span>
             </a>
@@ -202,7 +203,7 @@
             <div class="grad-paa-dialog__backdrop"></div>
             <div class="grad-paa-dialog__dialog" style="width: 600px">
                 <h2 class="grad-paa-dialog__heading">Any Feedback?</h2>
-                <a href="#" class="grad-paa-dialog__close">
+                <a href="#" class="grad-paa-dialog__close" data-testid="feedback-close">
                     <button class="grad-paa-dialog__close grad-paa-btn--not-responsive" type="button">
                         <i class="material-icons-round">cancel</i>
                     </button>

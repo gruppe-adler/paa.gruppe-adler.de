@@ -63,6 +63,30 @@ test('installs the service worker and announces offline support', async ({ page,
     );
 });
 
+test('hides the offline announcement after a few seconds', async ({ page }) => {
+    await install(page);
+
+    await expect(page.getByTestId('snackbar')).toBeVisible();
+    await expect(page.getByTestId('snackbar')).toBeHidden({ timeout: 15_000 });
+});
+
+test('hides the offline announcement when it is dismissed', async ({ page }) => {
+    await install(page);
+
+    await page.getByTestId('snackbar-action-dismiss').click();
+
+    await expect(page.getByTestId('snackbar')).toBeHidden({ timeout: 3_000 });
+});
+
+test('announces offline support only on the first visit', async ({ page }) => {
+    await install(page);
+    await page.reload();
+
+    // The app decides about the announcement once its registration is done, which is before this one is
+    await page.evaluate(async () => await navigator.serviceWorker.register('/service-worker.js'));
+    expect(await page.getByTestId('snackbar').count()).toBe(0);
+});
+
 test('loads while offline', async ({ page, server }) => {
     const failedRequests = await openOffline(page, server);
 

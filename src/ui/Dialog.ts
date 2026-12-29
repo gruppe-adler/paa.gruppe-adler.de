@@ -1,9 +1,9 @@
 const template = document.createElement('template');
 template.innerHTML = `
-    <div class="grad-paa-dialog__backdrop"></div>
+    <div class="grad-paa-dialog__backdrop" data-testid="dialog-backdrop"></div>
     <div class="grad-paa-dialog__dialog">
         <h2 class="grad-paa-dialog__heading"></h2>
-        <button class="grad-paa-dialog__close grad-paa-btn--not-responsive" type="button">
+        <button class="grad-paa-dialog__close grad-paa-btn--not-responsive" data-testid="dialog-close" type="button">
             <i class="material-icons-round">cancel</i>
         </button>
         <div class="grad-paa-dialog__actions"></div>

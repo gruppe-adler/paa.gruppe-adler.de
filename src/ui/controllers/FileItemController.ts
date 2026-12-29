@@ -44,7 +44,7 @@ export default class FileItemController {
             <div class="grad-paa-file-item__main-action"></div>
             <div class="grad-paa-file-item__more">
                 <i class="material-icons-round" data-testid="file-item-more">more_vert</i>
-                <ul></ul>
+                <ul data-testid="file-item-menu"></ul>
             </div>
         `;
 
