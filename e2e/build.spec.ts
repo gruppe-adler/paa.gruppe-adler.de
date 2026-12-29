@@ -49,6 +49,22 @@ test('uses an absolute URL for the image of link previews', async () => {
     expect(existsSync(path.join(DIST, new URL(image).pathname))).toBe(true);
 });
 
+test('describes the page for search engines and link previews', async () => {
+    const html = await readFile(path.join(DIST, 'index.html'), 'utf8');
+
+    expect(html).toContain('<title>PAA Converter - Gruppe Adler</title>');
+    for (const meta of [
+        'name="description" content="Online converter for Arma 3\'s PAA format.',
+        'name="robots" content="index, follow"',
+        'name="twitter:card" content="summary"',
+        'property="og:title" content="PAA Converter - Gruppe Adler"',
+        'property="og:url" content="https://paa.gruppe-adler.de"',
+        'property="og:description" content="Online converter for Arma 3\'s PAA format.'
+    ]) {
+        expect(html.replace(/\s+/g, ' ')).toContain(meta);
+    }
+});
+
 test('emits robots.txt and the licenses of the bundled dependencies', () => {
     expect(existsSync(path.join(DIST, 'robots.txt'))).toBe(true);
     expect(existsSync(path.join(DIST, 'licenses.md'))).toBe(true);

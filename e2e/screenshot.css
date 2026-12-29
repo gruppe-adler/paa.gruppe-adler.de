@@ -1,0 +1,4 @@
+/* Applied while taking screenshots: the offline announcement comes and goes on its own */
+[data-testid='snackbar'] {
+    display: none;
+}
