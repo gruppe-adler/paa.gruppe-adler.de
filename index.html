@@ -67,12 +67,6 @@
             </style>
         </noscript>
 
-        <!-- Internet Explorer compatibility hint -->
-        <main id="grad-paa-ie-hint" style="display: none;">
-            <img src="/src/assets/img/logo.png" alt="" />
-            <span>We're sorry but paa.gruppe-adler.de doesn't work properly in Internet Explorer.</span>
-        </main>
-
         <!-- Home page -->
         <main id="grad-paa-home">
             <button class="grad-paa-btn--not-responsive" style="align-self: flex-end; opacity: 0; transition: .5s opacity linear;" data-grad-paa-install type="button">
@@ -186,41 +180,5 @@
                 </div>
             </div>
         </div>
-        <script>
-            detectIE = function() {
-                const ua = window.navigator.userAgent;
-
-                const msie = ua.indexOf('MSIE ');
-                if (msie > 0) {
-                    // IE 10 or older
-                    return true;
-                }
-
-                const trident = ua.indexOf('Trident/');
-                if (trident > 0) {
-                    // IE 11
-                    return true;
-                }
-
-                // other browser
-                return false;
-            }
-
-            ieHint = document.getElementById('grad-paa-ie-hint');
-
-            if (detectIE()) {
-                // show ieHint
-                ieHint.removeAttribute('style');
-            } else {
-                // remove ieHint
-                ieHint.remove();
-            }
-
-            delete detectIE;
-
-            // remove this script
-            currentScript = document.currentScript || document.scripts[document.scripts.length - 1];
-            currentScript.parentNode.removeChild(currentScript);
-        </script>
     </body>
 </html>
